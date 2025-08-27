@@ -1,0 +1,80 @@
+footer {
+    background: linear-gradient(135deg, #5e4122, #b78350); /* degradado pastel rosado */
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+footer h4 {
+    margin-bottom: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #fff;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-section ul li {
+    margin: 8px 0;
+}
+
+.footer-section ul li a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-section ul li a:hover {
+    color: #440b1d;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+}
+
+.footer-container .icon {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    text-align: center;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.footer-container .icon svg {
+    width: 35px;
+    height: 35px;
+    margin-bottom: 8px;
+    transition: transform 0.3s ease;
+}
+
+.footer-container .icon:hover {
+    transform: translateY(-5px);
+    color: #ffebf0;
+}
+
+.footer-container .icon:hover svg {
+    transform: scale(1.2);
+}
+
+footer p {
+    margin-top: 20px;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* Responsive para móviles */
+@media (max-width: 600px) {
+    .footer-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+}

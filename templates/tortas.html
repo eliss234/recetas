@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tortas</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+ <link rel="stylesheet" href="{{ url_for('static', filename='CSS/tarjetas.css') }}">
+
+    </head>
+
+
+<body>
+         <!-- BARRA DE NAVEGACIÓN -->
+  <nav class="navbar navbar-expand-lg navbar-light sticky-top" style="background-color: #f8c18a;" data-bs-theme="light">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">
+        <img src="{{ url_for('static', filename='IMG/LOGO_SAOL.png') }}" alt="Logo" width="70" height="70" class="d-inline-block align-text-top" />
+      </a>
+      <a class="navbar-brand" href="#">
+        <h2 style="color: black;"><b>Saol dulcery</b></h2>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNavDropdown">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link active" href="{{ url_for('index') }}"><b>Inicio</b></a></li>
+          <li class="nav-item"><a class="nav-link active" href="{{ url_for('agregar_recetas') }}"><b>Productos</b></a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"><b style="color: black;">Menú</b></a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="{{ url_for('malteadas') }}">Malteadas</a></li>
+              <li><a class="dropdown-item" href="{{ url_for('postres') }}">Postres</a></li>
+              <li><a class="dropdown-item" href="{{ url_for('tortas') }}">Tortas</a></li>
+              <li><a class="dropdown-item" href="{{ url_for('galletas') }}">Galletas</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link active" href="{{ url_for('contactenos') }}"><b>Contactenos</b></a></li>
+
+          <li class="nav-item"><a class="nav-link active" href="{{ url_for('formulario') }}"><b>Usuarios</b></a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+   
+
+
+
+
+
+
+
+
+
+<div class="card-container">
+
+  <!-- TARJETA 1 -->
+<div class="recipe-card">
+  <div class="card-image">
+    <img src="{{ url_for('static', filename='IMG/torta1.PNG') }}" alt="Pastel Nieve de Cacao">
+  </div>
+  <div class="card-content">
+    <h3>Pastel Nieve de Cacao</h3>
+    <p>Un suave bizcocho cubierto de crema blanca, coronado con copos de chocolate y un toque nevado de azúcar glas.</p>
+    <button class="btn" data-bs-toggle="modal" data-bs-target="#modalPastelNieve">
+      Ver Receta
+    </button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="modalPastelNieve" tabindex="-1" aria-labelledby="modalPastelNieveLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalPastelNieveLabel">Pastel Nieve de Cacao</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Ingredientes:</strong></p>
+        <form>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" checked>
+            <label class="form-check-label">2 tazas de harina de trigo</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">1 taza de azúcar</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">1 taza de mantequilla sin sal (a temperatura ambiente)</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">4 huevos grandes</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">1 taza de leche</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">2 cucharaditas de polvo para hornear</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">Crema batida para cubrir</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">Virutas de chocolate</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">Azúcar glas para espolvorear</label>
+          </div>
+        </form>
+
+        <p><strong>Preparación:</strong></p>
+        <ul>
+          <li>Precalienta el horno a 180°C y engrasa un molde redondo.</li>
+          <li>Bate la mantequilla con el azúcar hasta que esté cremosa. Agrega los huevos uno a uno.</li>
+          <li>Incorpora la harina y el polvo para hornear, alternando con la leche, hasta obtener una mezcla homogénea.</li>
+          <li>Vierte en el molde y hornea por 35-40 minutos o hasta que un palillo salga limpio.</li>
+          <li>Deja enfriar completamente antes de decorar.</li>
+        </ul>
+
+        <p><strong>Decoración:</strong></p>
+        <ul>
+          <li>Cubre todo el pastel con crema batida.</li>
+          <li>Coloca virutas o rulos de chocolate en la parte superior.</li>
+          <li>Espolvorea azúcar glas para un efecto de nieve.</li>
+        </ul>
+
+        <p><strong>Tips:</strong></p>
+        <ul>
+          <li>Refrigera el pastel antes de servir para mantener la crema firme.</li>
+          <li>Usa chocolate semi amargo para equilibrar el dulzor.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- TARJETA 2 -->
+<div class="recipe-card">
+  <div class="card-image">
+    <img src="{{ url_for('static', filename='IMG/torta2.PNG') }}" alt="Pastel Maracuyá Tropical">
+  </div>
+  <div class="card-content">
+    <h3>Pastel Maracuyá Tropical</h3>
+    <p>Esponjoso bizcocho bañado en maracuyá, coronado con frutos rojos frescos y crema suave.</p>
+    <button class="btn" data-bs-toggle="modal" data-bs-target="#modalPastelMaracuya">
+      Ver Receta
+    </button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="modalPastelMaracuya" tabindex="-1" aria-labelledby="modalPastelMaracuyaLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalPastelMaracuyaLabel">Pastel Maracuyá Tropical</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Ingredientes:</strong></p>
+        <form>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" checked>
+            <label class="form-check-label">2 tazas de harina de trigo</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">1 taza de azúcar</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">1 taza de mantequilla sin sal (a temperatura ambiente)</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">4 huevos grandes</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">1 taza de leche</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">2 cucharaditas de polvo para hornear</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">1 taza de pulpa de maracuyá</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">Crema batida para cubrir</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">Frutillas, arándanos y cerezas para decorar</label>
+          </div>
+        </form>
+
+        <p><strong>Preparación:</strong></p>
+        <ul>
+          <li>Precalienta el horno a 180°C y engrasa un molde redondo.</li>
+          <li>Bate la mantequilla con el azúcar hasta que esté cremosa. Agrega los huevos uno a uno.</li>
+          <li>Mezcla la harina y el polvo para hornear, alternando con la leche, hasta integrar bien.</li>
+          <li>Vierte en el molde y hornea por 35-40 minutos o hasta que un palillo salga limpio
+ </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- TARJETA 3 -->
+<div class="recipe-card">
+  <div class="card-image">
+    <img src="{{ url_for('static', filename='IMG/torta3.PNG') }}" alt="Sol Tropical de Maracuyá">
+  </div>
+  <div class="card-content">
+    <h3>Sol Tropical de Maracuyá</h3>
+    <p>Bizcocho esponjoso con crema suave, bañado en maracuyá y coronado con frutos frescos.</p>
+    <button class="btn" data-bs-toggle="modal" data-bs-target="#modalPasteltropical">
+      Ver Receta
+    </button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="modalPasteltropical" tabindex="-1" aria-labelledby="modalPasteltropicalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalPasteltropicalLabel">Sol Tropical de Maracuyá</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Ingredientes:</strong></p>
+        <form>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" checked>
+            <label class="form-check-label">2 tazas de harina de trigo</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">1 taza de azúcar</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">1 taza de mantequilla sin sal (a temperatura ambiente)</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">4 huevos grandes</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">1 taza de leche</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">2 cucharaditas de polvo para hornear</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">1 taza de pulpa de maracuyá</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">Crema batida para cubrir</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">Frutillas, arándanos y cerezas para decorar</label>
+          </div>
+        </form>
+
+        <p><strong>Preparación:</strong></p>
+        <ol>
+          <li>Precalienta el horno a 180°C y engrasa un molde redondo.</li>
+          <li>Bate la mantequilla con el azúcar hasta que esté cremosa, agrega los huevos uno a uno.</li>
+          <li>Mezcla la harina con el polvo de hornear, incorporándolos a la mezcla alternando con la leche.</li>
+          <li>Vierte la mezcla en el molde y hornea por 35-40 minutos o hasta que al insertar un palillo salga limpio.</li>
+          <li>Deja enfriar el bizcocho antes de cubrirlo.</li>
+          <li>Mezcla la pulpa de maracuyá con un poco de azúcar (opcional) y viértela sobre el bizcocho.</li>
+          <li>Cubre con crema batida y decora con frutos frescos.</li>
+        </ol>
+
+        <p><strong>Decoración:</strong></p>
+        <ul>
+          <li>Haz rosetones de crema batida alrededor del borde.</li>
+          <li>Coloca fresas, arándanos y cerezas en el centro.</li>
+          <li>Agrega unas semillas de maracuyá para un toque más tropical.</li>
+        </ul>
+
+        <p><strong>Tips:</strong></p>
+        <ul>
+          <li>Para un sabor más intenso, hierve la pulpa de maracuyá con un poco de azúcar hasta espesar.</li>
+          <li>Usa frutas bien frescas para una mejor presentación.</li>
+          <li>Si quieres un bizcocho más húmedo, añade un poco de almíbar de maracuyá antes de la crema.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  </div>
+
+
+
+
+
+
+<!-- TARJETA 4 -->
+
+<div class="recipe-card">
+  <div class="card-image">
+    <img src="{{ url_for('static', filename='IMG/torta4.PNG') }}" alt="Torta de Fresa Fresca">
+  </div>
+  <div class="card-content">
+    <h3>Torta de Fresa Fresca</h3>
+    <p>Un pastel esponjoso con un cremoso relleno de fresa.</p>
+    <button class="btn" data-bs-toggle="modal" data-bs-target="#modalFresa">
+      Ver Receta
+    </button>
+  </div>
+</div>
+
+<div class="modal fade" id="modalFresa" tabindex="-1" aria-labelledby="modalFresaLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalFresaLabel">Torta de Fresa Fresca</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Ingredientes:</strong></p>
+        <form>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" checked>
+            <label class="form-check-label">2 tazas de harina para todo uso</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">1 1/2 tazas de azúcar</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">1 cucharadita de polvo de hornear</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">1/2 cucharadita de sal</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">1/2 taza de mantequilla sin sal, a temperatura ambiente</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">3 huevos grandes</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">1 taza de leche</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">2 cucharaditas de extracto de vainilla</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">2 tazas de fresas frescas, picadas (para el relleno y la decoración)</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">3 tazas de crema batida (para el relleno y la cobertura)</label>
+          </div>
+        </form>
+
+        <p><strong>Preparación:</strong></p>
+        <ol>
+          <li>Precalienta el horno a 175°C (350°F). Engrasa y enharina dos moldes redondos de 20 cm.</li>
+          <li>En un tazón grande, bate la mantequilla y el azúcar hasta que estén cremosos. Agrega los huevos uno a uno, batiendo bien después de cada adición. Agrega la vainilla.</li>
+          <li>En otro tazón, mezcla la harina, el polvo de hornear y la sal. Agrega la mezcla de harina a la mezcla de mantequilla, alternando con la leche. Bate hasta que se combinen.</li>
+          <li>Vierte la masa en los moldes preparados y hornea por 25-30 minutos, o hasta que un palillo insertado en el centro salga limpio. Deja enfriar completamente.</li>
+          <li>Para el relleno, combina 1 taza de fresas picadas con 1 taza de crema batida.</li>
+          <li>Para armar la torta, coloca una capa de bizcocho, cúbrela con la mezcla de relleno de fresa. Coloca la segunda capa de bizcocho encima.</li>
+          <li>Cubre la parte superior y los lados de la torta con la crema batida restante.</li>
+        </ol>
+
+        <p><strong>Decoración:</strong></p>
+        <ul>
+          <li>Corta las fresas restantes por la mitad y colócalas en la parte superior del pastel.</li>
+          <li>Puedes espolvorear azúcar glass sobre la torta para un toque extra.</li>
+        </ul>
+
+        <p><strong>Tips:</strong></p>
+        <ul>
+          <li>Asegúrate de que las fresas estén bien secas antes de usarlas para evitar que la torta se vuelva aguada.</li>
+          <li>Para un sabor a fresa más intenso, puedes usar un poco de gelatina de fresa en el relleno.</li>
+          <li>Enfría la torta durante al menos una hora antes de servir para que el relleno se asiente.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<!--TARJETA 5-->
+
+<div class="recipe-card"> 
+  <div class="card-image"> 
+    <img src="{{ url_for('static', filename='IMG/torta5.PNG') }}" alt="Torta de Frutas Verano"> 
+  </div> 
+  <div class="card-content"> 
+    <h3>Torta de Durazno y Fresa Fresca</h3> 
+    <p>Un pastel suave y delicioso, cubierto con frutas frescas y crema batida.</p> 
+    <button class="btn" data-bs-toggle="modal" data-bs-target="#modalFrutas"> 
+      Ver Receta 
+    </button> 
+  </div> 
+</div> 
+
+<div class="modal fade" id="modalFrutas" tabindex="-1" aria-labelledby="modalFrutasLabel" aria-hidden="true"> 
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"> 
+    <div class="modal-content"> 
+      <div class="modal-header"> 
+        <h5 class="modal-title" id="modalFrutasLabel">Torta de Durazno y Fresa</h5> 
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button> 
+      </div> 
+      <div class="modal-body"> 
+        <p><strong>Ingredientes:</strong></p> 
+        <form> 
+          <div class="form-check"> 
+            <input class="form-check-input" type="checkbox" checked> 
+            <label class="form-check-label">1 bizcocho de vainilla esponjoso (20-22 cm)</label> 
+          </div> 
+          <div class="form-check"> 
+            <input class="form-check-input" type="checkbox"> 
+            <label class="form-check-label">250 ml de crema para batir (crema chantilly)</label> 
+          </div> 
+          <div class="form-check"> 
+            <input class="form-check-input" type="checkbox"> 
+            <label class="form-check-label">1 lata de duraznos en almíbar, picados</label> 
+          </div> 
+          <div class="form-check"> 
+            <input class="form-check-input" type="checkbox"> 
+            <label class="form-check-label">2 tazas de fresas frescas, picadas</label> 
+          </div> 
+          <div class="form-check"> 
+            <input class="form-check-input" type="checkbox"> 
+            <label class="form-check-label">Almíbar de los duraznos para humedecer el bizcocho</label> 
+          </div> 
+        </form> 
+
+        <p><strong>Preparación:</strong></p> 
+        <ol> 
+          <li>Corta el bizcocho por la mitad para obtener dos capas.</li> 
+          <li>Humedece cada capa con el almíbar de durazno para que el pastel quede jugoso.</li> 
+          <li>Bate la crema para batir hasta que se formen picos firmes.</li> 
+          <li>Para el relleno, mezcla la mitad de la crema batida con los duraznos y las fresas picadas.</li> 
+          <li>Coloca la primera capa de bizcocho, extiende el relleno sobre ella y luego coloca la segunda capa.</li> 
+          <li>Cubre todo el pastel con la crema batida restante.</li> 
+        </ol> 
+
+        <p><strong>Decoración:</strong></p> 
+        <ul> 
+          <li>Decora la parte superior del pastel con fresas y rebanadas de durazno frescas.</li> 
+          <li>Puedes usar una manga pastelera para hacer rosetones de crema batida en el borde.</li> 
+        </ul> 
+
+        <p><strong>Tips:</strong></p> 
+        <ul> 
+          <li>Para un mejor resultado, enfría el pastel en el refrigerador por al menos una hora antes de servir.</li> 
+          <li>Si prefieres, puedes usar otras frutas como kiwi, moras o arándanos.</li> 
+          <li>Añade un poco de ralladura de limón a la crema batida para un toque cítrico.</li> 
+        </ul> 
+      </div> 
+    </div> 
+  </div> 
+</div> 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+</body>
+</html>

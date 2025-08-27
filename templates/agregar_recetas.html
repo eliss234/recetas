@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>agregar recetas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/agregar_recetas.css') }}">
+</head>
+
+<body>
+    <h1>Formulario de recetas</h1>
+
+    <form action="/agregar_recetas" method="post">
+
+        <label for="titulo">Titulo</label>
+        <input type="text" id="tiutlo" name="titulo" required><br><br>
+
+        <label for="descripcion ">Descripción</label>
+        <input type="text" id="descripcion" name="descripcion" required><br><br>
+
+        <label for="ingredientes">Ingredientes</label>
+        <input type="text" id="ingredientes" name="ingredientes" required><br><br>
+
+        <label for="preparacion">Preparación</label>
+        <input type="text" id="preparacion" name="preparacion" required><br><br>
+
+        <label for="decoracion">Sugerencia de decoración</label>
+        <input type="text" id="decoracion" name="decoracion" required><br><br>
+
+        <label for="tips">Tips</label>
+        <input type="text" id="tips" name="tips" required><br><br>
+
+        <label for="imagen">Imagen</label>
+        <input type="file" name="imagen" id="imagen" required><br><br>
+
+        <input type="submit" value="Enviar">
+
+
+
+    </form>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js" integrity="sha384-j1CDi7MgGQ12Z7Qab0qlWQ/Qqz24Gc6BM0thvEMVjHnfYGF0rmFCozFSxQBxwHKO" crossorigin="anonymous"></script>
+
+</body>
+</html>

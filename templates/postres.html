@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Postres</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/tarjetas.css') }}">
+  
+    </head>
+<body>
+         <!-- BARRA DE NAVEGACIÓN -->
+  <nav class="navbar navbar-expand-lg navbar-light sticky-top" style="background-color: #f8c18a;" data-bs-theme="light">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">
+        <img src="{{ url_for('static', filename='IMG/LOGO_SAOL.png') }}" alt="Logo" width="70" height="70" class="d-inline-block align-text-top" />
+      </a>
+      <a class="navbar-brand" href="#">
+        <h2 style="color: black;"><b>Saol dulcery</b></h2>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNavDropdown">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link active" href="{{ url_for('index') }}"><b>Inicio</b></a></li>
+          <li class="nav-item"><a class="nav-link active" href="{{ url_for('agregar_recetas') }}"><b>Productos</b></a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"><b style="color: black;">Menú</b></a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="{{ url_for('malteadas') }}">Malteadas</a></li>
+              <li><a class="dropdown-item" href="{{ url_for('postres') }}">Postres</a></li>
+              <li><a class="dropdown-item" href="{{ url_for('tortas') }}">Tortas</a></li>
+              <li><a class="dropdown-item" href="{{ url_for('galletas') }}">Galletas</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link active" href="{{ url_for('contactenos') }}"><b>Contactenos</b></a></li>
+
+          <li class="nav-item"><a class="nav-link active" href="{{ url_for('formulario') }}"><b>Usuarios</b></a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+
+
+
+
+
+
+
+
+<div class="card-container">
+
+  <div class="recipe-card">
+  <div class="card-image">
+    <img src="{{ url_for('static', filename='IMG/postre1.PNG') }}" alt="Tiramisú de Ensueño">
+  </div>
+  <div class="card-content">
+    <h3>Tiramisú de Ensueño</h3>
+    <p>Un postre italiano clásico con capas de bizcocho de soletilla, café y una crema suave de mascarpone.</p>
+    <button class="btn" data-bs-toggle="modal" data-bs-target="#modalTiramisu">
+      Ver Receta
+    </button>
+  </div>
+</div>
+
+<div class="modal fade" id="modalTiramisu" tabindex="-1" aria-labelledby="modalTiramisuLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalTiramisuLabel">Tiramisú de Ensueño</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Ingredientes:</strong></p>
+        <form>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" checked>
+            <label class="form-check-label">250 g de queso mascarpone</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">2 huevos grandes, separados</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">50 g de azúcar</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">200 ml de café espresso fuerte, a temperatura ambiente</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">1 paquete de bizcochos de soletilla (ladyfingers)</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">Cacao en polvo sin azúcar, para espolvorear</label>
+          </div>
+        </form>
+
+        <p><strong>Preparación:</strong></p>
+        <ol>
+          <li>En un tazón, bate las yemas de huevo con el azúcar hasta obtener una mezcla pálida y cremosa.</li>
+          <li>Agrega el queso mascarpone a la mezcla de yemas y bate hasta que se integre por completo.</li>
+          <li>En otro tazón, bate las claras de huevo a punto de nieve y luego incorpóralas con movimientos envolventes a la mezcla de mascarpone.</li>
+          <li>Sumerge rápidamente cada bizcocho de soletilla en el café, asegurándote de que no se empapen demasiado.</li>
+          <li>Coloca una capa de bizcochos en el fondo de un recipiente rectangular.</li>
+          <li>Cubre la capa de bizcochos con la mitad de la crema de mascarpone.</li>
+          <li>Repite con una segunda capa de bizcochos y el resto de la crema.</li>
+          <li>Refrigera por al menos 4 horas, o idealmente durante la noche, para que el postre se asiente.</li>
+        </ol>
+
+        <p><strong>Decoración:</strong></p>
+        <ul>
+          <li>Justo antes de servir, espolvorea generosamente con cacao en polvo.</li>
+          <li>Puedes decorar con una hoja de menta fresca o granos de café para un toque elegante.</li>
+        </ul>
+
+        <p><strong>Tips:</strong></p>
+        <ul>
+          <li>Para un sabor más intenso, puedes añadir una cucharada de licor de café o ron al café.</li>
+          <li>Asegúrate de que el mascarpone y los huevos estén a temperatura ambiente para que la mezcla quede suave.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+<!-- TARJETA 2 -->
+<div class="recipe-card">
+  <div class="card-image">
+    <img src="{{ url_for('static', filename='IMG/postre2.PNG') }}" alt="Kiwi Paradise">
+  </div>
+  <div class="card-content">
+    <h3>Kiwi Paradise</h3>
+    <p>Un postre fresco y cremoso con el toque tropical y ácido del kiwi.</p>
+    <button class="btn" data-bs-toggle="modal" data-bs-target="#modalKiwi">
+      Ver Receta
+    </button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="modalKiwi" tabindex="-1" aria-labelledby="modalKiwiLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalKiwiLabel">Kiwi Paradise</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        
+        <p><strong>Ingredientes:</strong></p>
+        <form>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">200 g de galletas tipo María trituradas</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">100 g de mantequilla derretida</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">250 g de queso crema</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">200 ml de crema de leche</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">100 g de azúcar</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">4 kiwis maduros</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">Gelatina sin sabor (7 g)</label>
+          </div>
+        </form>
+
+        <p><strong>Preparación:</strong></p>
+        <ul>
+          <li>Mezcla las galletas trituradas con la mantequilla y forma la base en moldes individuales. Refrigera.</li>
+          <li>Bate el queso crema, la crema de leche y el azúcar hasta obtener una mezcla suave.</li>
+          <li>Hidrata y disuelve la gelatina, añádela a la mezcla y vierte sobre la base de galleta. Refrigera hasta que cuaje.</li>
+          <li>Tritura la pulpa de 3 kiwis y viértela como capa superior. Refrigera nuevamente.</li>
+        </ul>
+
+        <p><strong>Decoración:</strong></p>
+        <ul>
+          <li>Coloca una rodaja de kiwi fresco en el centro.</li>
+          <li>Espolvorea un poco de coco rallado para dar un toque exótico.</li>
+        </ul>
+
+        <p><strong>Tips:</strong></p>
+        <ul>
+          <li>Usa kiwis bien maduros para un sabor más dulce y menos ácido.</li>
+          <li>Puedes añadir unas gotas de limón al puré de kiwi para intensificar el sabor.</li>
+          <li>Si quieres una textura más firme, añade un poco más de gelatina.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+<!-- TARJETA 3 -->
+<div class="recipe-card">
+  <div class="card-image">
+    <img src="{{ url_for('static', filename='IMG/postre3.PNG') }}" alt="Tentación Banoffee">
+  </div>
+  <div class="card-content">
+    <h3>Tentación Banoffee</h3>
+    <p>Un postre suave y cremoso con plátano fresco, base crujiente y un toque de dulce de leche irresistible.</p>
+    <button class="btn" data-bs-toggle="modal" data-bs-target="#modalBanoffee">
+      Ver Receta
+    </button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="modalBanoffee" tabindex="-1" aria-labelledby="modalBanoffeeLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalBanoffeeLabel">Tentación Banoffee</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Ingredientes:</strong></p>
+        <form>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">150 g de galletas trituradas</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">80 g de mantequilla derretida</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">300 g de queso crema</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">200 ml de crema de leche</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">100 g de azúcar</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">2 plátanos maduros</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">100 g de dulce de leche</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">1 sobre de gelatina sin sabor</label>
+          </div>
+        </form>
+
+        <p><strong>Preparación:</strong></p>
+        <ul>
+          <li>Mezcla las galletas trituradas con la mantequilla y presiona en la base de moldes individuales. Refrigera.</li>
+          <li>Bate el queso crema, la crema de leche y el azúcar hasta obtener una mezcla cremosa.</li>
+          <li>Hidrata y disuelve la gelatina sin sabor, luego añádela a la mezcla de queso crema.</li>
+          <li>Vierte la mezcla sobre la base de galleta y refrigera 2 horas.</li>
+          <li>Coloca rodajas de plátano encima y baña con dulce de leche.</li>
+        </ul>
+
+        <p><strong>Decoración:</strong></p>
+        <ul>
+          <li>Rodajas de plátano fresco.</li>
+          <li>Hilos de dulce de leche por encima.</li>
+        </ul>
+
+        <p><strong>Tips:</strong></p>
+        <ul>
+          <li>Utiliza plátanos bien maduros para un sabor más dulce.</li>
+          <li>Puedes añadir una pizca de canela al dulce de leche para darle un toque especial.</li>
+          <li>Sirve frío para que conserve su textura cremosa.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- TARJETA 4 -->
+<div class="recipe-card">
+  <div class="card-image">
+    <img src="{{ url_for('static', filename='IMG/postre4.PNG') }}" alt="Sueño de Pistacho">
+  </div>
+  <div class="card-content">
+    <h3>Sueño de Pistacho</h3>
+    <p>Un postre elegante y cremoso con el intenso sabor del pistacho y una base crujiente irresistible.</p>
+    <button class="btn" data-bs-toggle="modal" data-bs-target="#modalPistacho">
+      Ver Receta
+    </button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="modalPistacho" tabindex="-1" aria-labelledby="modalPistachoLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalPistachoLabel">Sueño de Pistacho</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Ingredientes:</strong></p>
+        <form>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">150 g de galletas integrales trituradas</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">80 g de mantequilla derretida</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">250 g de queso crema</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">200 ml de crema de leche</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">120 g de azúcar</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">100 g de pistachos molidos</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">1 sobre de gelatina sin sabor</label>
+          </div>
+        </form>
+
+        <p><strong>Preparación:</strong></p>
+        <ul>
+          <li>Mezcla las galletas trituradas con la mantequilla y presiona en la base de moldes individuales. Refrigera.</li>
+          <li>Bate el queso crema, la crema de leche, el azúcar y los pistachos molidos hasta obtener una mezcla cremosa.</li>
+          <li>Hidrata y disuelve la gelatina sin sabor, luego añádela a la mezcla.</li>
+          <li>Vierte sobre la base de galleta y refrigera al menos 2 horas.</li>
+          <li>Decora con crema batida y pistachos triturados.</li>
+        </ul>
+
+        <p><strong>Decoración:</strong></p>
+        <ul>
+          <li>Rosetas de crema batida en la parte superior.</li>
+          <li>Pistachos picados y una hoja de menta para un toque fresco.</li>
+        </ul>
+
+        <p><strong>Tips:</strong></p>
+        <ul>
+          <li>Tuesta ligeramente los pistachos para intensificar su sabor.</li>
+          <li>Puedes añadir unas gotas de esencia de vainilla para equilibrar el sabor.</li>
+          <li>Sirve bien frío para una mejor textura y frescura.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+ 
+
+
+
+<!-- TARJETA 5 -->
+<div class="recipe-card">
+  <div class="card-image">
+    <img src="{{ url_for('static', filename='IMG/postre5.PNG') }}" alt="Doble Tentación de Chocolate">
+  </div>
+  <div class="card-content">
+    <h3>Doble Tentación de Chocolate</h3>
+    <p>Dos capas de esponjoso bizcocho de cacao con un cremoso relleno de chocolate y un toque elegante de crema.</p>
+    <button class="btn" data-bs-toggle="modal" data-bs-target="#modalChocoPastel">
+      Ver Receta
+    </button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="modalChocoPastel" tabindex="-1" aria-labelledby="modalChocoPastelLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalChocoPastelLabel">Doble Tentación de Chocolate</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Ingredientes:</strong></p>
+        <form>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">150 g de harina de trigo</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">50 g de cacao en polvo sin azúcar</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">150 g de azúcar</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">2 huevos</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">100 ml de aceite vegetal</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">100 ml de leche</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">150 g de chocolate para fundir</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">200 ml de crema de leche</label>
+          </div>
+        </form>
+
+        <p><strong>Preparación:</strong></p>
+        <ul>
+          <li>Precalienta el horno a 180°C. Mezcla la harina, el cacao y el azúcar en un bol.</li>
+          <li>Añade los huevos, el aceite y la leche, batiendo hasta obtener una masa homogénea.</li>
+          <li>Vierte en moldes pequeños y hornea por 20 minutos. Deja enfriar.</li>
+          <li>Funde el chocolate y mezcla con la crema de leche para hacer el relleno.</li>
+          <li>Corta los bizcochos por la mitad, rellena con la crema de chocolate y monta las capas.</li>
+        </ul>
+
+        <p><strong>Decoración:</strong></p>
+        <ul>
+          <li>Rosetas de crema batida en la parte superior.</li>
+          <li>Virutas de chocolate para un toque elegante.</li>
+        </ul>
+
+        <p><strong>Tips:</strong></p>
+        <ul>
+          <li>Usa chocolate amargo para equilibrar el dulzor.</li>
+          <li>Enfría el pastel antes de decorar para que la crema mantenga su forma.</li>
+          <li>Sirve con un café expreso para una experiencia gourmet.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   
+
+
+
+
+
+
+
+
+
+
+  
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+</body>
+</html>

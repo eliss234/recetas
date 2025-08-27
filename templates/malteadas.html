@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malteadas</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+      <link rel="stylesheet" href="{{ url_for('static', filename='CSS/tarjetas.css') }}">
+
+
+    </head>
+<body>
+
+          <!-- BARRA DE NAVEGACIÓN -->
+  <nav class="navbar navbar-expand-lg navbar-light sticky-top" style="background-color: #f8c18a;" data-bs-theme="light">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">
+        <img src="{{ url_for('static', filename='IMG/LOGO_SAOL.png') }}" alt="Logo" width="70" height="70" class="d-inline-block align-text-top" />
+      </a>
+      <a class="navbar-brand" href="#">
+        <h2 style="color: black;"><b>Saol dulcery</b></h2>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNavDropdown">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link active" href="{{ url_for('index') }}"><b>Inicio</b></a></li>
+          <li class="nav-item"><a class="nav-link active" href="{{ url_for('agregar_recetas') }}"><b>Productos</b></a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"><b style="color: black;">Menú</b></a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="{{ url_for('malteadas') }}">Malteadas</a></li>
+              <li><a class="dropdown-item" href="{{ url_for('postres') }}">Postres</a></li>
+              <li><a class="dropdown-item" href="{{ url_for('tortas') }}">Tortas</a></li>
+              <li><a class="dropdown-item" href="{{ url_for('galletas') }}">Galletas</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link active" href="{{ url_for('contactenos') }}"><b>Contactenos</b></a></li>
+
+          <li class="nav-item"><a class="nav-link active" href="{{ url_for('formulario') }}"><b>Usuarios</b></a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+   
+  
+
+
+
+
+
+<!-- Contenedor de tarjetas -->
+<div class="card-container">
+
+  <!-- TARJETA 1 -->
+  <div class="recipe-card">
+    <div class="card-image">
+      <img src="{{ url_for('static', filename='IMG/mchocolate.png') }}" alt="Malteada Chocolate Supremo">
+    </div>
+    <div class="card-content">
+      <h3>Malteada Chocolate Supremo</h3>
+      <p>Suave, cremosa y con el toque perfecto de cacao.</p>
+      <button class="btn" data-bs-toggle="modal" data-bs-target="#modalChocolate">
+        Ver Receta
+      </button>
+    </div>
+  </div>
+
+<!-- MODAL  -->
+<div class="modal fade" id="modalChocolate" tabindex="-1" aria-labelledby="modalChocolateLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalChocolateLabel">Malteada Chocolate Supremo</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Ingredientes:</strong></p>
+        <form>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" checked>
+            <label class="form-check-label">2 tazas de helado de chocolate</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">1 taza de leche entera fría</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">1/4 taza de sirope de chocolate</label>
+          </div>
+        </form>
+
+        <p><strong>Preparación:</strong></p>
+        <ul>
+          <li>Licúa el helado, la leche y el sirope de chocolate hasta obtener una mezcla suave.</li>
+          <li>Sirve en un vaso alto enfriado.</li>
+        </ul>
+
+        <p><strong>Decoración:</strong></p>
+        <ul>
+          <li>Borde del vaso cubierto con chocolate derretido.</li>
+          <li>Crema batida, trozos de chocolate y un toque extra de sirope.</li>
+        </ul>
+
+        <p><strong>Tips:</strong></p>
+        <ul>
+          <li>Usa chocolate amargo para un sabor más intenso.</li>
+          <li>Añade una pizca de canela para un toque especial.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  <!-- TARJETA 2 -->
+  <div class="recipe-card">
+    <div class="card-image">
+      <img src="{{ url_for('static', filename='IMG/mvainilla.png') }}" alt="Malteada Arcoíris de Vainilla">
+    </div>
+    <div class="card-content">
+      <h3>Malteada Arcoíris de Vainilla</h3>
+      <p>Un dulce abrazo de vainilla, crema y chispas de colores en cada sorbo.</p>
+      <button class="btn" data-bs-toggle="modal" data-bs-target="#modalVainilla">
+        Ver Receta
+      </button>
+    </div>
+  </div>
+
+
+
+
+
+<!-- MODAL  -->
+<div class="modal fade" id="modalVainilla" tabindex="-1" aria-labelledby="modalVainillaLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalVainillaLabel">Malteada Arcoíris de Vainilla</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Ingredientes:</strong></p>
+        <form>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" checked>
+            <label class="form-check-label">2 tazas de helado de vainilla</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">1 taza de leche entera fría</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">2 cucharadas de azúcar (opcional)</label>
+          </div>
+        </form>
+
+        <p><strong>Preparación:</strong></p>
+        <ul>
+          <li>Licúa el helado, la leche y el azúcar hasta obtener una mezcla cremosa.</li>
+          <li>Sirve en un vaso alto enfriado.</li>
+        </ul>
+
+        <p><strong>Decoración:</strong></p>
+        <ul>
+          <li>Coronar con crema batida.</li>
+          <li>Espolvorear chispas de colores.</li>
+          <li>Colocar una cereza roja en la cima.</li>
+        </ul>
+
+        <p><strong>Tips:</strong></p>
+        <ul>
+          <li>Usa leche evaporada para una textura más espesa.</li>
+          <li>Agrega unas gotas de extracto de vainilla para potenciar el sabor.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+<!--TARJETA 3-->
+
+<div class="recipe-card">
+  <div class="card-image">
+    <img src="{{ url_for('static', filename='IMG/mfresa.PNG') }}" alt="Malteada Rosa Encantada">
+  </div>
+  <div class="card-content">
+    <h3>Malteada Rosa Encantada</h3>
+    <p>Dulce y fresca, con el sabor irresistible de la fresa y un toque de crema.</p>
+    <button class="btn" data-bs-toggle="modal" data-bs-target="#modalFresa">
+      Ver Receta
+    </button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="modalFresa" tabindex="-1" aria-labelledby="modalFresaLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalFresaLabel">Malteada Rosa Encantada</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Ingredientes:</strong></p>
+        <form>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" checked>
+            <label class="form-check-label">2 tazas de helado de fresa</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">1 taza de leche entera fría</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">1 taza de fresas frescas</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">2 cucharadas de azúcar (opcional)</label>
+          </div>
+        </form>
+
+        <p><strong>Preparación:</strong></p>
+        <ul>
+          <li>Lava y corta las fresas en trozos pequeños.</li>
+          <li>Licúa el helado, las fresas, la leche y el azúcar hasta obtener una mezcla suave y cremosa.</li>
+          <li>Sirve inmediatamente en un vaso alto enfriado.</li>
+        </ul>
+
+        <p><strong>Decoración:</strong></p>
+        <ul>
+          <li>Coronar con crema batida abundante.</li>
+          <li>Colocar una fresa entera en la cima.</li>
+          <li>Opcional: espolvorear azúcar glas para un toque elegante.</li>
+        </ul>
+
+        <p><strong>Tips:</strong></p>
+        <ul>
+          <li>Usa fresas congeladas para una textura más espesa.</li>
+          <li>Añade un chorrito de extracto de vainilla para realzar el sabor.</li>
+          <li>Si quieres un toque gourmet, mezcla con unas hojas de menta fresca.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+<!--TARJETA 4-->
+<div class="recipe-card">
+  <div class="card-image">
+    <img src="{{ url_for('static', filename='IMG/mvainilla.webp') }}" alt="Malteada Dulce Tentación">
+  </div>
+  <div class="card-content">
+    <h3>Malteada Dulce Tentación</h3>
+    <p>Cremosa, con el encanto del caramelo y el toque crujiente del maní.</p>
+    <button class="btn" data-bs-toggle="modal" data-bs-target="#modalCaramelo">
+      Ver Receta
+    </button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="modalCaramelo" tabindex="-1" aria-labelledby="modalCarameloLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalCarameloLabel">Malteada Dulce Tentación</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Ingredientes:</strong></p>
+        <form>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">2 tazas de helado de vainilla</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">1 taza de leche fría</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">4 cucharadas de salsa de caramelo</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">2 cucharadas de maní tostado</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">Crema batida al gusto</label>
+          </div>
+        </form>
+
+        <p><strong>Preparación:</strong></p>
+        <ul>
+          <li>Coloca el helado, la leche y 2 cucharadas de caramelo en la licuadora.</li>
+          <li>Licúa hasta obtener una mezcla suave y homogénea.</li>
+          <li>Decora el vaso por dentro con hilos de caramelo.</li>
+          <li>Vierte la malteada en el vaso preparado.</li>
+        </ul>
+
+        <p><strong>Decoración:</strong></p>
+        <ul>
+          <li>Cubre con abundante crema batida.</li>
+          <li>Agrega más caramelo por encima.</li>
+          <li>Espolvorea con maní tostado.</li>
+        </ul>
+
+        <p><strong>Tips:</strong></p>
+        <ul>
+          <li>Para una versión más intensa, añade una pizca de sal al caramelo.</li>
+          <li>Usa leche evaporada para una textura más cremosa.</li>
+          <li>Puedes cambiar el maní por almendras o nueces para variar el sabor.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+<!--TARJETA 5-->
+<div class="recipe-card">
+  <div class="card-image">
+    <img src="{{ url_for('static', filename='IMG/malteadaoreo.jpg') }}" alt="Malteada Galleta Suprema">
+  </div>
+  <div class="card-content">
+    <h3>Malteada Galleta Suprema</h3>
+    <p>Una mezcla cremosa de galletas Oreo y chocolate, coronada con crema batida irresistible.</p>
+    <button class="btn" data-bs-toggle="modal" data-bs-target="#modalOreo">
+      Ver Receta
+    </button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="modalOreo" tabindex="-1" aria-labelledby="modalOreoLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalOreoLabel">Malteada Galleta Suprema</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Ingredientes:</strong></p>
+        <form>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">2 tazas de helado de vainilla</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">1 taza de leche fría</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">8 galletas Oreo</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">3 cucharadas de jarabe de chocolate</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">Crema batida al gusto</label>
+          </div>
+        </form>
+
+        <p><strong>Preparación:</strong></p>
+        
+
+
+
+
+
+
+
+
+
+</div>
+
+
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+</body>
+</html>

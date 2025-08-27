@@ -1,0 +1,51 @@
+body {
+  background: #4b2a00; /* fondo suave */
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.card {
+  background: #ecdea0; /* amarillo pastel muy clarito */
+  border: 2px solid #e9c7a3; /* borde cafecito claro */
+  border-radius: 15px;
+}
+
+h2 {
+  color: #7b4b2a; /* café oscuro */
+  font-weight: bold;
+}
+
+.form-label {
+  color: #5c3d2e; /* café medio */
+  font-weight: 500;
+}
+
+.form-control {
+  border-radius: 10px;
+  border: 1px solid #d8bfa5; /* borde café claro */
+  background-color: #fffdf7;
+}
+
+.form-control:focus {
+  border-color: #f4d35e; /* amarillo pastel */
+  box-shadow: 0 0 8px rgba(244, 211, 94, 0.6);
+}
+
+.btn-primary {
+  background-color: #c08552; /* café pastel */
+  border-color: #c08552;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: #a66a3a; /* café más oscuro */
+  border-color: #a66a3a;
+}
+
+.alert-info {
+  background-color: #fff3cd; /* amarillo pastel */
+  border: 1px solid #ffeeba;
+  color: #856404; /* café tostado */
+  border-radius: 10px;
+}

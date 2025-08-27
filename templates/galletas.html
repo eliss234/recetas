@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galletas</title>
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/tarjetas.css') }}">
+
+
+
+    </head>
+
+
+
+<body>
+      <!-- BARRA DE NAVEGACIÓN -->
+  <nav class="navbar navbar-expand-lg navbar-light sticky-top" style="background-color: #f8c18a;" data-bs-theme="light">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">
+        <img src="{{ url_for('static', filename='IMG/LOGO_SAOL.png') }}" alt="Logo" width="70" height="70" class="d-inline-block align-text-top" />
+      </a>
+      <a class="navbar-brand" href="#">
+        <h2 style="color: black;"><b>Saol dulcery</b></h2>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNavDropdown">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link active" href="{{ url_for('index') }}"><b>Inicio</b></a></li>
+          <li class="nav-item"><a class="nav-link active" href="{{ url_for('agregar_recetas') }}"><b>Productos</b></a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"><b style="color: black;">Menú</b></a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="{{ url_for('malteadas') }}">Malteadas</a></li>
+              <li><a class="dropdown-item" href="{{ url_for('postres') }}">Postres</a></li>
+              <li><a class="dropdown-item" href="{{ url_for('tortas') }}">Tortas</a></li>
+              <li><a class="dropdown-item" href="{{ url_for('galletas') }}">Galletas</a></li>
+            </ul>
+          </li>
+<li class="nav-item"><a class="nav-link active" href="{{ url_for('contactenos') }}"><b>Contactenos</b></a></li>
+          <li class="nav-item"><a class="nav-link active" href="{{ url_for('formulario') }}"><b>Usuarios</b></a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+   
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="card-container">
+
+  <!-- TARJETA 1 -->
+<div class="recipe-card">
+  <div class="card-image">
+    <img src="{{ url_for('static', filename='IMG/galletaoso.PNG') }}" alt="Galleta Dulce Abrazo de Miel">
+  </div>
+  <div class="card-content">
+    <h3>Galleta Dulce Abrazo de Miel</h3>
+    <p>Una deliciosa galleta de avena con crema suave, miel dorada y adorables ositos crujientes.</p>
+    <button class="btn" data-bs-toggle="modal" data-bs-target="#modalGalletaMiel">
+      Ver Receta
+    </button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="modalGalletaMiel" tabindex="-1" aria-labelledby="modalGalletaMielLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalGalletaMielLabel">Galleta Dulce Abrazo de Miel</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Ingredientes:</strong></p>
+        <form>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" checked>
+            <label class="form-check-label">1 galleta grande de avena</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">3 cucharadas de crema de mantequilla (buttercream) de vainilla</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">1 cucharada de miel</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">2 galletitas pequeñas en forma de oso</label>
+          </div>
+        </form>
+
+        <p><strong>Preparación:</strong></p>
+        <ul>
+          <li>Coloca la galleta de avena sobre un plato plano.</li>
+          <li>Con una manga pastelera, forma un espiral con la crema de mantequilla desde el centro hacia afuera.</li>
+          <li>Rocía la miel en finas líneas sobre la crema.</li>
+          <li>Coloca las galletitas de oso sobre la parte superior como decoración central.</li>
+        </ul>
+
+        <p><strong>Decoración:</strong></p>
+        <ul>
+          <li>Agrega unas migas de galleta alrededor para un toque rústico.</li>
+          <li>Puedes usar miel en spray o jeringa repostera para un diseño más uniforme.</li>
+        </ul>
+
+        <p><strong>Tips:</strong></p>
+        <ul>
+          <li>Refrigera la galleta 10 minutos antes de servir para que la crema mantenga su forma.</li>
+          <li>Prueba usar crema de mantequilla con un toque de canela para un sabor diferente.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+<!-- TARJETA 2 -->
+<div class="recipe-card">
+  <div class="card-image">
+    <img src="{{ url_for('static', filename='IMG/galletachoco.PNG') }}" alt="Galleta Fiesta de Colores">
+  </div>
+  <div class="card-content">
+    <h3>Galleta Fiesta de Colores</h3>
+    <p>Suave, dulce y llena de trocitos de chocolate de colores para alegrar cualquier momento.</p>
+    <button class="btn" data-bs-toggle="modal" data-bs-target="#modalGalletaColores">
+      Ver Receta
+    </button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="modalGalletaColores" tabindex="-1" aria-labelledby="modalGalletaColoresLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalGalletaColoresLabel">Galleta Fiesta de Colores</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Ingredientes:</strong></p>
+        <form>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" checked>
+            <label class="form-check-label">1 taza de mantequilla sin sal (a temperatura ambiente)</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">1 taza de azúcar morena</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">1/2 taza de azúcar blanca</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">2 huevos grandes</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">2 1/2 tazas de harina de trigo</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">1 cucharadita de polvo de hornear</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">1 taza de chocolates de colores tipo M&M</label>
+          </div>
+        </form>
+
+        <p><strong>Preparación:</strong></p>
+        <ul>
+          <li>Precalienta el horno a 180°C y prepara una bandeja con papel para hornear.</li>
+          <li>En un bol, bate la mantequilla con los azúcares hasta obtener una mezcla cremosa.</li>
+          <li>Añade los huevos y mezcla bien.</li>
+          <li>Incorpora la harina y el polvo de hornear, mezclando suavemente.</li>
+          <li>Agrega los chocolates de colores y mezcla para distribuirlos.</li>
+          <li>Forma bolitas de masa y colócalas sobre la bandeja, dejando espacio entre ellas.</li>
+          <li>Hornea por 10-12 minutos o hasta que los bordes estén dorados.</li>
+        </ul>
+
+        <p><strong>Decoración:</strong></p>
+        <ul>
+          <li>Presiona algunos chocolates extra sobre la superficie antes de hornear para un acabado más vistoso.</li>
+          <li>Sirve sobre un plato con chispas de colores alrededor para presentación.</li>
+        </ul>
+
+        <p><strong>Tips:</strong></p>
+        <ul>
+          <li>No sobrehornees para mantener el centro suave y esponjoso.</li>
+          <li>Si quieres más color, mezcla diferentes tipos de confites o chispas de colores.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+<!-- TARJETA 3-->
+<div class="recipe-card">
+  <div class="card-image">
+    <img src="{{ url_for('static', filename='IMG/galletaderrite.PNG') }}" alt="Galleta Volcán de Chocolate">
+  </div>
+  <div class="card-content">
+    <h3>Galleta Volcán de Chocolate</h3>
+    <p>Galleta suave y esponjosa con un irresistible corazón de chocolate fundido.</p>
+    <button class="btn" data-bs-toggle="modal" data-bs-target="#modalGalletaVolcan">
+      Ver Receta
+    </button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="modalGalletaVolcan" tabindex="-1" aria-labelledby="modalGalletaVolcanLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalGalletaVolcanLabel">Galleta Volcán de Chocolate</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Ingredientes:</strong></p>
+        <form>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" checked>
+            <label class="form-check-label">1 taza de mantequilla sin sal (a temperatura ambiente)</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">1 taza de azúcar morena</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">1/2 taza de azúcar blanca</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">2 huevos grandes</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">2 1/2 tazas de harina de trigo</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">1 cucharadita de polvo de hornear</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">1 taza de chispas de chocolate</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">100 g de chocolate de leche en trozos (para el relleno)</label>
+          </div>
+        </form>
+
+        <p><strong>Preparación:</strong></p>
+        <ul>
+          <li>Precalienta el horno a 180°C y prepara una bandeja con papel para hornear.</li>
+          <li>Bate la mantequilla con los azúcares hasta obtener una mezcla cremosa.</li>
+          <li>Añade los huevos y mezcla bien.</li>
+          <li>Agrega la harina y el polvo de hornear, mezclando hasta integrar.</li>
+          <li>Incorpora las chispas de chocolate a la masa.</li>
+          <li>Toma una porción de masa, coloca un trozo de chocolate en el centro y cúbrelo completamente.</li>
+          <li>Hornea de 10 a 12 minutos o hasta que los bordes estén dorados.</li>
+        </ul>
+
+        <p><strong>Decoración:</strong></p>
+        <ul>
+          <li>Coloca más chispas de chocolate por encima antes de hornear para un aspecto más tentador.</li>
+          <li>Sírvela caliente para que el centro esté derretido.</li>
+        </ul>
+
+        <p><strong>Tips:</strong></p>
+        <ul>
+          <li>Usa chocolate semiamargo si prefieres un sabor menos dulce.</li>
+          <li>Para un extra de sabor, añade una pizca de sal marina sobre la galleta caliente.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+<!-- TARJETA 4-->
+<div class="recipe-card">
+  <div class="card-image">
+    <img src="{{ url_for('static', filename='IMG/galletalimon.PNG') }}" alt="Tartaleta Beso de Limón">
+  </div>
+  <div class="card-content">
+    <h3>Galleta Beso de Limón</h3>
+    <p>Base crujiente, relleno cremoso de limón y un toque fresco que enamora al primer bocado.</p>
+    <button class="btn" data-bs-toggle="modal" data-bs-target="#modalTartaletaLimon">
+      Ver Receta
+    </button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="modalTartaletaLimon" tabindex="-1" aria-labelledby="modalTartaletaLimonLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalTartaletaLimonLabel">Tartaleta Beso de Limón</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Ingredientes:</strong></p>
+        <form>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" checked>
+            <label class="form-check-label">1 base de tartaleta (masa quebrada horneada)</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">200 ml de leche condensada</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">100 ml de jugo de limón fresco</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">Ralladura de 1 limón</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">Crema batida para decorar</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">Rodaja de limón para decorar</label>
+          </div>
+        </form>
+
+        <p><strong>Preparación:</strong></p>
+        <ul>
+          <li>En un bol, mezcla la leche condensada con el jugo y la ralladura de limón hasta que espese.</li>
+          <li>Vierte la mezcla sobre la base de tartaleta previamente horneada.</li>
+          <li>Refrigera al menos 2 horas antes de servir.</li>
+        </ul>
+
+        <p><strong>Decoración:</strong></p>
+        <ul>
+          <li>Agrega una roseta de crema batida en el centro.</li>
+          <li>Coloca una rodaja de limón y un poco más de ralladura por encima para resaltar el color.</li>
+        </ul>
+
+        <p><strong>Tips:</strong></p>
+        <ul>
+          <li>Usa limones frescos para un sabor más intenso.</li>
+          <li>Si quieres una textura más firme, añade 1 cucharadita de gelatina sin sabor disuelta a la mezcla.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+<!-- TARJETA 5 -->
+<div class="recipe-card">
+  <div class="card-image">
+    <img src="{{ url_for('static', filename='IMG/galletacanela.PNG') }}" alt="Galleta Espiral de Canela">
+  </div>
+  <div class="card-content">
+    <h3>Galleta Espiral de Canela</h3>
+    <p>Una galleta suave y aromática con el irresistible sabor del rollo de canela y glaseado cremoso.</p>
+    <button class="btn" data-bs-toggle="modal" data-bs-target="#modalGalletaCanela">
+      Ver Receta
+    </button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="modalGalletaCanela" tabindex="-1" aria-labelledby="modalGalletaCanelaLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalGalletaCanelaLabel">Galleta Espiral de Canela</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Ingredientes:</strong></p>
+        <form>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" checked>
+            <label class="form-check-label">2 tazas de harina de trigo</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">1/2 taza de mantequilla sin sal (a temperatura ambiente)</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">3/4 taza de azúcar</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">1 huevo grande</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">1 cucharadita de esencia de vainilla</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">2 cucharaditas de canela en polvo</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">Glaseado de queso crema</label>
+          </div>
+        </form>
+
+        <p><strong>Preparación:</strong></p>
+        <ul>
+          <li>Precalienta el horno a 180°C y prepara una bandeja con papel para hornear.</li>
+          <li>Mezcla la mantequilla y el azúcar hasta obtener una crema suave. Añade el huevo y la vainilla.</li>
+          <li>Agrega la harina y mezcla hasta formar una masa. Divide y enrolla con canela espolvoreada.</li>
+          <li>Corta en discos y hornea por 10-12 minutos o hasta que estén doradas.</li>
+        </ul>
+
+        <p><strong>Decoración:</strong></p>
+        <ul>
+          <li>Deja enfriar las galletas completamente antes de decorarlas.</li>
+          <li>Con una manga pastelera, forma una espiral con glaseado de queso crema sobre cada galleta.</li>
+        </ul>
+
+        <p><strong>Tips:</strong></p>
+        <ul>
+          <li>Usa azúcar moreno para un sabor más caramelizado.</li>
+          <li>Si quieres más aroma, añade una pizca de nuez moscada a la mezcla de canela.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>

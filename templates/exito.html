@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Procesamiento exitoso</title>
+
+    <style>
+        body{
+            background-color: rgb(#ffc5b1); /* sirve para poner el color de fondo de toda la pagina*/
+            display: flex; /*sirve para alinear los elemento del cuerpo*/
+            align-items: center; /* sirve para centrar todos los elementos horizontalmente*/
+            justify-content: center;  /*centra los elemenros verticalmente*/
+            height: 100vh; /*el alto de toda la ventana*/
+            margin: 0; /*sirve para eliminar la margen predeterminada del navegador*/
+        }
+
+        .contenido{
+            text-align: center;/*centra todo lo que esta en la clase contenedor*/
+
+        }
+
+        h1{
+            color: rgb(148, 100, 55); /*color del texto*/
+            margin-bottom: 15px;/*sirve para separar el texto del texto siguiente de abajo*/
+        }
+
+        p{
+            color: white; /*color del texto*/
+            font-size: 35px; /*tamaño del texto*/
+            margin-bottom: 15px; /*sirve para separar el texto del texto siguiente de abajo*/
+        }
+
+        .boton{
+            background-color: rgb(238, 195, 1); /*color del boton*/
+            color: white; /*color del texto del boton*/
+            text-decoration: none; /*sirve opara quitar el subrayado de los enlaces*/
+            padding: 12px; /*sirve para agrandar el boton de elnlace*/
+            border-radius: 6px; /*sirve para redondear el boton*/
+            transition: 0.4s; /*sirve para que cambie en color al pasar el mause*/
+        }
+        .boton{
+            background-color: rgb(248, 161, 0);/* sirve para cuando se pase el mause cambie de color*/
+
+        }
+    </style>
+
+
+</head>
+<body>
+
+    <div class="contenido">
+    <h1>Tu formulario ha sido procesado correctamente</h1>
+    <p>¡Gracias por tu envio!</p>
+    <br>
+    <a class="boton" href="{{ url_for('mostrar_usuarios') }}">Ver usuarios</a>
+    <br>
+    </div>
+
+
+    
+</body>
+</html>

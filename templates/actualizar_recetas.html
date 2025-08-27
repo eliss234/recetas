@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actualizar recetas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/actualizar_recetas.css') }}">
+    
+
+</head>
+<body>
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <h1>Actualizar recetas</h1>
+    <form action="{{ url_for('actualizar_recetas', id=id) }}" method= "post">
+        <label for="nuevo_titulo">Nuevo titulo </label>
+        <input type="text" id="nuevo_tiutlo" name="nuevo_titulo" value="{{ titulo }}">
+        <br>
+
+        <label for="nueva_descripcion">Nueva descripción</label>
+        <input type="text" id="nueva_descripcion" name="nueva_descripcion" value="{{ descripcion }}">
+        <br>
+
+        <label for="nuevo_ingredientes">Nuevos ingredientes</label>
+        <input type="text" id="nuevo_ingredientes" name="nuevo_ingredientes" value="{{ ingredientes }}"d>
+        <br>
+
+        <label for="nueva_preparacion">Nueva preparación</label>
+        <input type="text" id="nueva_preparacion" name="nueva_preparacion" value="{{ preparacion }}"d>
+        <br>
+
+        <label for="nueva_decoracion">Nueva sugerencia de decoración</label>
+        <input type="text" id="nueva_decoracion" name="nueva_decoracion" value="{{ decoracion }}"d>
+
+        <label for="nuevo_tips">Nuevos tips</label>
+        <input type="text" id="nuevo_tips" name="nuevo_tips" value="{{ tips }}"d>
+
+        <input type="submit" value="Actualizar">
+
+    </form>
+
+    <a href="{{ url_for('mostrar_usuarios') }}">Volver</a>
+    
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+</body>
+</html>
